@@ -2,6 +2,8 @@ package org.example;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
 
@@ -68,6 +70,12 @@ public class UserInterFace {
                 case 9:
                     processRemoveVehicleRequest();
                     break;
+                case 10:
+                    processSellRequest();
+                    break;
+                case 11:
+                    processLeaseRequest();
+                    break;
                 case 99:
                     System.out.println();
                     System.out.println("♡Thank you for visiting The Pink Garage!");
@@ -94,6 +102,8 @@ public class UserInterFace {
         System.out.println("7 ♡Explore our Entire Collection");
         System.out.println("8 ♡Add a New Beauty");
         System.out.println("9 ♡Say Goodbye to a Vehicle");
+        System.out.println("10 ♡Sell a vehicle");
+        System.out.println("11 ♡Lease a Vehicle");
         System.out.println("99 ♡Exit the Pink Garage");
 
         System.out.println("♡=====================================♡");
@@ -238,6 +248,66 @@ public class UserInterFace {
         }else{
             System.out.println("No worries! Your vehicle is staying.");
         }
+    }
+    private void processSellRequest(){
+        System.out.println();
+        System.out.println("♡ SELL A VEHICLE ♡");
+
+        Vehicle vehicle = askForVehicle();
+        if (vehicle == null) {
+            return;
+        }
+        String name = readText("Customer name: ");
+        String email = readText("Customer email: ");
+        String finance = readText("Would the customer like to finance? (Yes/No): ");
+
+        Contract contract = new SalesContract(todayAsString(), name, email, vehicle, finance.equalsIgnoreCase("yes"));
+
+        saveAndShowContract(contract);
+    }
+    private void processLeaseRequest(){
+        System.out.println();
+        System.out.println("♡ LEASE A VEHICLE ♡");
+
+        Vehicle vehicle = askForVehicle();
+        if (vehicle == null){
+            return;
+        }
+        int age = LocalDate.now().getYear() - vehicle.getYear();
+        if (age > 3){
+            System.out.println("Sorry, you can't lease a vehicle over 3 years old.");
+            return;
+        }
+        String name = readText("Customer name: ");
+        String email = readText("Customer email: ");
+
+        Contract contract = new LeaseContract(todayAsString(),name,email,vehicle);
+
+        saveAndShowContract(contract);
+    }
+    private Vehicle askForVehicle(){
+        int vin = readNonNegativeInt("Enter the Vin of the vehicle: ");
+        Vehicle vehicle = findVehicleByVin(vin);
+
+        if (vehicle == null){
+            System.out.println("Oops! We couldn't find that vehicle.");
+            return null;
+        }
+        System.out.println();
+        System.out.println(vehicle);
+        System.out.println();
+        return vehicle;
+    }
+    private String todayAsString(){
+        return  LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+    }
+    private void saveAndShowContract(Contract contract){
+        new ContractDataManager().saveContract(contract);
+
+        System.out.println();
+        System.out.println("♡ CONTRACT SAVED! ♡");
+        System.out.printf("Total Price: $%.2f%n", contract.getTotalPrice());
+        System.out.printf("Monthly Payment: $%,.2f%n", contract.getMonthlyPayment());
     }
     private Vehicle findVehicleByVin(int vin){
         for (Vehicle vehicle : dealership.getAllVehicles()){

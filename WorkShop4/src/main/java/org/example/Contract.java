@@ -6,11 +6,11 @@ public abstract class Contract {
     private String customerEmail;
     private Vehicle vehicleSold;
 
-    public Contract(String data, Vehicle vehicleSold, String customerEmail, String customerName) {
+    public Contract(String data, String customerName, String customerEmail, Vehicle vehicleSold) {
         this.data = data;
-        this.vehicleSold = vehicleSold;
-        this.customerEmail = customerEmail;
         this.customerName = customerName;
+        this.customerEmail = customerEmail;
+        this.vehicleSold = vehicleSold;
     }
 
     public String getData() {
