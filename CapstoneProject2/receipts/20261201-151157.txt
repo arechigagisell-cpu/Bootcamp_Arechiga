@@ -1,0 +1,12 @@
+Date: 2026-12-01T15:11:57.810529700
+              ♡The Little Matcha Club♡
+--------------------------------------------------
+1) Build Your Own Sandwich | Sourdough | Toasted
+ Included side: Coleslaw
+ Price $7.50
+
+2) Classic Matcha | MEDIUM | $2.50
+
+Subtotal: $10.00
+Combo discount: -$1.50
+Total: $8.50
