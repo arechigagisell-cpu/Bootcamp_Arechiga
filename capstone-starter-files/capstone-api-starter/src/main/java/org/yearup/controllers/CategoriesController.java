@@ -47,7 +47,7 @@ public class CategoriesController
     @GetMapping("{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
-        return productService.search(categoryId, null, null, null);
+        return productService.listByCategoryId(categoryId);
     }
 
     @PostMapping
